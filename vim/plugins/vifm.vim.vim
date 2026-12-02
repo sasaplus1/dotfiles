@@ -1,5 +1,7 @@
 scriptencoding utf-8
 
+finish
+
 function! s:hook_add() abort
 " hook_add {{{
   let g:vifm_exec_args = '-c only'

@@ -7,6 +7,8 @@ function! s:hook_add() abort
   let g:loaded_netrwFileHandlers = 1
   let g:loaded_netrwPlugin = 1
   let g:loaded_netrwSettings = 1
+  " 1ペインで幅が広いと崩れる時がある
+  autocmd vimrc FileType vfiler setlocal synmaxcol=0
   " ,vfでvfilerを開く
   " TODO: -layout=none以外を指定すると表示が崩れない
   nnoremap <expr> ,vf ':<C-u>VFiler -show-hidden-files ' . fnameescape(expand('%:p:h')) . '<CR>'
@@ -28,6 +30,8 @@ function! s:hook_source() abort
   if dein#tap('coc.nvim') && !dein#is_sourced('coc.nvim')
     call dein#source('coc.nvim')
   endif
+  " VFilerの設定を読み込む
+  execute 'luafile' fnamemodify(dein#get('vfiler.vim').hooks_file, ':r') . '.lua'
 " }}}
 endfunction
 
@@ -36,7 +40,7 @@ endfunction
 " coc.nvimをlazyloadするようにしたらまた崩れるようになった
 call dein#add('obaland/vfiler.vim', {
       \ 'hooks_file' : expand('<script>:p'),
-      \ 'if' : '!executable("vifm") && (has("lua") || has("nvim"))',
+      \ 'if' : 'has("lua") || has("nvim")',
       \ 'lazy' : 1,
       \ 'on_cmd' : ['VFiler'],
       \ })
