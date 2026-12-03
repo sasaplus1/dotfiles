@@ -29,6 +29,7 @@ dotfile_dirs += $(dest)/.config/nekomata
 dotfile_dirs += $(dest)/.config/nvim
 dotfile_dirs += $(dest)/.config/mise
 # dotfile_dirs += $(dest)/.config/ranger
+dotfile_dirs += $(dest)/.config/sway
 dotfile_dirs += $(dest)/.config/vifm
 dotfile_dirs += $(dest)/.config/whipper
 dotfile_dirs += $(dest)/.ctags.d
@@ -122,6 +123,7 @@ symlinks += $(makefile_dir)/vscode/settings.json $(dest)/Library/Application+Sup
 endif
 
 ifeq ($(os),linux)
+symlinks += $(makefile_dir)/sway/config $(dest)/.config/sway/config
 symlinks += $(makefile_dir)/vscode/settings.json $(dest)/.config/Code/User/settings.json
 symlinks += $(makefile_dir)/xdg/user-dirs.dirs $(dest)/.config/user-dirs.dirs
 symlinks += $(makefile_dir)/X11/.Xdefaults $(dest)/.Xdefaults

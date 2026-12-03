@@ -1,0 +1,12 @@
+include /etc/sway/config
+
+font pango:Noto Sans CKL JP 11
+bar bar-0 swaybar_command waybar
+exec fcitx5 -d
+
+corner_radius 8
+shadows enable
+shadow_blur_radius 20
+shadow_color #0000007F
+default_dim_inactive 0.2
+gaps inner 6
