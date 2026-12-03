@@ -15,6 +15,9 @@ highlight OtherLine cterm=underline ctermbg=default
 " インクリメンタルサーチ
 set incsearch
 
+" 検索にマッチしたファイルを選択しない
+set nohlsearch
+
 " 大文字・小文字を区別せずに検索する
 set ignorecase
 
