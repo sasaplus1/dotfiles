@@ -40,7 +40,7 @@ endfunction
 " coc.nvimをlazyloadするようにしたらまた崩れるようになった
 call dein#add('obaland/vfiler.vim', {
       \ 'hooks_file' : expand('<script>:p'),
-      \ 'if' : 'has("lua") || has("nvim")',
+      \ 'if' : '(has("lua") || has("nvim")) && !executable("vifm")',
       \ 'lazy' : 1,
       \ 'on_cmd' : ['VFiler'],
       \ })
