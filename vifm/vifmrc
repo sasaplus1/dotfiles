@@ -96,6 +96,7 @@ nnoremap <F5> :<C-u>source $MYVIFMRC<CR>
 " 1ペインの時には分割しそれ以外の時にはペインを移動する
 nnoremap <silent> <Tab> :<C-u>if layoutis('only')
         \| vsplit
+        \| execute 'wincmd w'
         \| else
         \| execute 'wincmd w'
         \| endif<CR>
