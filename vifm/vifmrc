@@ -1,10 +1,12 @@
 " colorscheme {{{
 
 " カラースキームを順番に試す
+" $ git clone https://github.com/vifm/vifm-colors ~/.config/vifm/colors
 colorscheme gruvbox Default-256 Default
 
 " フォーカス行を下線にする
 highlight CurrLine cterm=underline ctermbg=default
+highlight OtherLine cterm=underline ctermbg=default
 
 " }}}
 
@@ -44,7 +46,7 @@ set sortnumbers
 set timefmt=%Y/%m/%d\ %H:%M
 
 " xyzzyのファイラーっぽくヘルプを表示しておく
-set statusline=" C:Copy D:Delete J:FuzzyJump ,J:FuzzyJump K:Mkdir M:Move N:New P:SyncToOther Q:Quit%N R:Rename S:SyncFromOther U:Unselect W:Preview yy:Yank .:ToggleDotfiles \\:Root ~:Home Space:Select"
+set statusline=" C:Copy D:Delete I:ToggleView J:FuzzyJump ,J:FuzzyJump K:Mkdir M:Move N:New P:SyncToOther Q:Quit%N R:Rename S:SyncFromOther U:Unselect W:Preview yy:Yank <C-w>o:OnlyPane .:ToggleDotfiles \\:Root ~:Home Space:Select"
 
 " コマンドラインのTab補完候補を表示
 set wildmenu
@@ -108,8 +110,12 @@ nnoremap yd :!printf "%d" | pbcopy<CR>
 " 選択ファイルのパスをクリップボードへコピー
 nnoremap yf :!printf "%c:p" | pbcopy<CR>
 
+" 単一ペイン表示にする
+nnoremap <C-w>o :<C-u>only<CR>
+
 nnoremap C :<C-u>copy<CR>
 nnoremap D :<C-u>delete<CR>
+nnoremap I :<C-u>set lsview!<CR>
 nnoremap K :<C-u>mkdir<Space>
 nnoremap N :<C-u>edit<Space>
 nnoremap P :<C-u>sync<CR>
