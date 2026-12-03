@@ -1,5 +1,10 @@
 scriptencoding utf-8
 
+" fzfが無いので読み込まない
+if !executable('fzf')
+  finish
+endif
+
 function! s:hook_add() abort
 " hook_add {{{
   " 枠線が崩れるのを抑止する
@@ -156,22 +161,20 @@ function! s:hook_source() abort
   nnoremap <silent> ,rg :<C-u>FzfRg<CR>
   nnoremap <silent> ,rG :<C-u>FzfRG<CR>
 
-  if !dein#tap('ctrlp')
-    nnoremap <expr> <C-p> len(finddir('.git', '.;')) != 0 ? ':<C-u>FzfGitFiles<CR>' : ':<C-u>FzfFiles<CR>'
-    nnoremap <silent> ,ub :<C-u>FzfBuffers<CR>
-    nnoremap <silent> ,ug :<C-u>FzfRg<CR>
-    nnoremap <silent> ,ul :<C-u>FzfLines<CR>
-    nnoremap <silent> ,um :<C-u>FzfHistory<CR>
-  endif
+  nnoremap <expr> <C-p> len(finddir('.git', '.;')) != 0 ? ':<C-u>FzfGitFiles<CR>' : ':<C-u>FzfFiles<CR>'
+  nnoremap <silent> ,ub :<C-u>FzfBuffers<CR>
+  nnoremap <silent> ,ug :<C-u>FzfRg<CR>
+  nnoremap <silent> ,ul :<C-u>FzfLines<CR>
+  nnoremap <silent> ,um :<C-u>FzfHistory<CR>
 " }}}
 endfunction
 
 call dein#add('junegunn/fzf.vim', {
+      \ 'depends' : 'fzf',
       \ 'hooks_file' : expand('<script>:p'),
       \ 'if' : 'v:version >= 704',
       \ 'lazy' : 1,
       \ 'on_map' : [',ch', ',gs', ',gm', ',rg', ',rG', '<Plug>(fzf-', '<C-p>', ',ub', ',ug', ',ul', ',um'],
-      \ 'on_source' : 'fzf',
       \ })
 
 " vim:ft=vim:fdm=marker:fen:

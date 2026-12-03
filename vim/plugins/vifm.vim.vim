@@ -2,7 +2,7 @@ scriptencoding utf-8
 
 function! s:hook_add() abort
 " hook_add {{{
-  " let g:vifm_exec_args = '-c only'
+  let g:vifm_exec_args = '-c only'
   " netrwを読み込まない
   let g:loaded_netrw = 1
   let g:loaded_netrwFileHandlers = 1

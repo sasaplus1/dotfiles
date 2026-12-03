@@ -1,7 +1,10 @@
 scriptencoding utf-8
 
-" use fzf
-finish
+" fzfが使用されるので読み込まない
+" <C-p>を奪わないようにする
+if executable('fzf')
+  finish
+endif
 
 call dein#add('mattn/ctrlp-matchfuzzy', {
       \ 'if' : 'exists("*matchfuzzy")',
